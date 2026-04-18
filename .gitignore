@@ -1,0 +1,16 @@
+# --- .NET (Backend) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# --- Angular (Frontend) ---
+node_modules/
+.angular/
+dist/
+.vscode/
+.DS_Store
+
+# --- Otros ---
+*.pdf

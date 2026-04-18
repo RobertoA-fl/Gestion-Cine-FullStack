@@ -1,0 +1,153 @@
+<div class="contenedor-principal">
+
+  <section class="seccion-crud">
+    <div class="encabezado-seccion">
+      <h1>GESTION DE DIRECTORES</h1>
+      <span class="etiqueta-bd">DIRECTORES</span>
+    </div>
+    
+    <div class="tarjeta formulario-director">
+      <div class="rejilla-formulario">
+        <div class="grupo-input">
+          <label>ID</label>
+          <input type="number" [(ngModel)]="datosDirector.id" readonly class="campo-lectura">
+        </div>
+        <div class="grupo-input">
+          <label>Nombre</label>
+          <input type="text" [(ngModel)]="datosDirector.name" placeholder="Nombre completo">
+        </div>
+        <div class="grupo-input">
+          <label>Nacionalidad</label>
+          <input type="text" [(ngModel)]="datosDirector.nationality" placeholder="País de origen">
+        </div>
+        <div class="grupo-input">
+          <label>Edad</label>
+          <input type="number" [(ngModel)]="datosDirector.age">
+        </div>
+        <div class="grupo-input grupo-checkbox">
+          <label>Activo</label>
+          <input type="checkbox" [(ngModel)]="datosDirector.active">
+        </div>
+      </div>
+      
+      <div class="barra-acciones">
+        <button (click)="guardarDirector()" class="btn btn-guardar-dir">
+          {{ datosDirector.id === 0 ? 'Guardar Director' : 'Actualizar Director' }}
+        </button>
+        <button (click)="limpiarDirector()" class="btn btn-neutral">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="envoltura-tabla">
+      <table class="tabla-datos">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Nacionalidad</th>
+            <th>Edad</th>
+            <th>Estado</th>
+            <th class="texto-centro">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let d of listaDirectores">
+            <td>{{d.id}}</td>
+            <td class="negrita">{{d.name}}</td>
+            <td>{{d.nationality}}</td>
+            <td>{{d.age}}</td>
+            <td>
+              <span class="pildora-estado" [class.activo]="d.active">
+                {{d.active ? 'Activo' : 'Inactivo'}}
+              </span>
+            </td>
+            <td class="texto-centro">
+              <button (click)="seleccionarDirector(d)" class="btn-sm btn-editar">Editar</button>
+              <button (click)="borrarDirector(d.id)" class="btn-sm btn-borrar">Borrar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="seccion-crud">
+    <div class="encabezado-seccion">
+      <h1>GESTION DE PELICULAS</h1>
+      <span class="etiqueta-bd">PELICULAS</span>
+    </div>
+    
+    <div class="tarjeta formulario-pelicula">
+      <div class="rejilla-formulario">
+        <div class="grupo-input">
+          <label>ID</label>
+          <input type="number" [(ngModel)]="datosMovie.id" readonly class="campo-lectura">
+        </div>
+        <div class="grupo-input">
+          <label>Título</label>
+          <input type="text" [(ngModel)]="datosMovie.name" placeholder="Título de la película">
+        </div>
+        <div class="grupo-input">
+          <label>Año de Estreno</label>
+          <input type="number" 
+                 [(ngModel)]="datosMovie.releaseYear" 
+                 min="1900" 
+                 max="2099" 
+                 placeholder="AAAA">
+        </div>
+        <div class="grupo-input">
+          <label>Género</label>
+          <input type="text" [(ngModel)]="datosMovie.gender">
+        </div>
+        <div class="grupo-input">
+          <label>Duración (HH:MM:SS)</label>
+          <input type="time" step="1" [(ngModel)]="datosMovie.duration">
+        </div>
+        <div class="grupo-input">
+          <label>Director</label>
+          <select [(ngModel)]="datosMovie.fkDirector">
+            <option value="">-- Seleccionar Director --</option>
+            <option *ngFor="let dir of listaDirectores" [value]="dir.name">{{ dir.name }}</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="barra-acciones">
+        <button (click)="guardarMovie()" class="btn btn-guardar-movie">
+          {{ datosMovie.id === 0 ? 'Registrar Película' : 'Actualizar Película' }}
+        </button>
+        <button (click)="limpiarMovie()" class="btn btn-neutral">Limpiar</button>
+      </div>
+    </div>
+
+    <div class="envoltura-tabla">
+      <table class="tabla-datos cabecera-pelicula">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Estreno</th>
+            <th>Género</th>
+            <th>Duración</th>
+            <th>Director (Relación)</th>
+            <th class="texto-centro">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of listaMovies">
+            <td>{{m.id}}</td>
+            <td class="negrita">{{m.name}}</td>
+            <td>{{m.releaseYear | date:'yyyy'}}</td>
+            <td>{{m.gender}}</td>
+            <td>{{m.duration}}</td>
+            <td class="texto-relacion">{{m.fkDirector}}</td>
+            <td class="texto-centro">
+              <button (click)="seleccionarMovie(m)" class="btn-sm btn-editar">Editar</button>
+              <button (click)="borrarMovie(m.id)" class="btn-sm btn-borrar">Borrar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
